@@ -1,0 +1,27 @@
+name: "Build Windows 64-bit installer"
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  build-windows:
+    runs-on: ubuntu-latest
+    container:
+      image: registry.gitlab.com/veyon/ci-mingw-w64:main
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          submodules: recursive
+      - name: Build Windows binaries and installer
+        run: |
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          .ci/windows/build.sh x86_64 create-windows-installer
+      - uses: actions/upload-artifact@v4
+        with:
+          name: veyon-kmtech-win64
+          path: veyon-*-setup.exe
+          if-no-files-found: error
