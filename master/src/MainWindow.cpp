@@ -1,12 +1,15 @@
 // SPDX-FileCopyrightText: 2004-2026 Tobias Junghans <tobydox@veyon.io>
 // SPDX-License-Identifier: GPL-2.0-or-later
+// Modified by KMTech
 
 #include <QCloseEvent>
 #include <QFileDialog>
 #include <QHostAddress>
 #include <QJsonDocument>
 #include <QKeyEvent>
+#include <QLabel>
 #include <QMenu>
+#include <QPixmap>
 #include <QMessageBox>
 #include <QSplitter>
 
@@ -251,6 +254,17 @@ MainWindow::MainWindow(VeyonMaster& masterCore, QWidget* parent) :
 
 	addFeaturesToToolBar();
 	reloadSubFeatures();
+
+	setWindowTitle(QStringLiteral("KMTech Lab Monitor (Powered by Veyon)"));
+
+	auto spacerWidget = new QWidget(ui->toolBar);
+	spacerWidget->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Preferred);
+	auto logoPixmap = QPixmap(QStringLiteral(":/master/kmtech_logo.png"));
+	auto logoLabel = new QLabel(ui->toolBar);
+	logoLabel->setPixmap(logoPixmap.scaledToHeight(28, Qt::SmoothTransformation));
+	logoLabel->setContentsMargins(4, 0, 4, 0);
+	ui->toolBar->addWidget(spacerWidget);
+	ui->toolBar->addWidget(logoLabel);
 
 	const auto monitoringModeButton = m_modeGroup->button(int(qHash(VeyonCore::builtinFeatures().monitoringMode().feature().uid()))); // clazy:exclude=qt6-qhash-signature
 	if (monitoringModeButton)
